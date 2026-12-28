@@ -8,11 +8,15 @@ class NewParserEntryPoint(ParserEntryPoint):
     def load(self):
         from graphene_parser.parsers.parser import NewParser
 
-        return NewParser(**self.dict())
+        return NewParser(**self.model_dump())
 
 
 parser_entry_point = NewParserEntryPoint(
     name='NewParser',
     description='New parser entry point configuration.',
+<<<<<<< ours
     mainfile_name_re='.*input_graphene.*',
+=======
+    mainfile_name_re=r'.*\.newmainfilename',
+>>>>>>> theirs
 )
